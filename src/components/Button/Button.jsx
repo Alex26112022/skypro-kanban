@@ -2,7 +2,7 @@ import SButton from './Button.styled';
 
 function Button({ children, idButton, ...rest }) {
   return (
-    <SButton id={idButton} {...rest}>
+    <SButton id={idButton || undefined} {...rest}>
       {children}
     </SButton>
   );

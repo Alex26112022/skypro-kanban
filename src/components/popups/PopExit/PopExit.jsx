@@ -1,3 +1,9 @@
+import Button from '../../Button/Button';
+import {
+  SPopExitNoButton,
+  SPopExitYesButton,
+} from './PopExitButton/PopExitButton.styled';
+
 function PopExit() {
   return (
     <div className="pop-exit" id="popExit">
@@ -8,12 +14,12 @@ function PopExit() {
           </div>
           <form className="pop-exit__form" id="formExit" action="#">
             <div className="pop-exit__form-group">
-              <button className="pop-exit__exit-yes _hover01" id="exitYes">
-                <a href="modal/signin.html">Да, выйти</a>{' '}
-              </button>
-              <button className="pop-exit__exit-no _hover03" id="exitNo">
-                <a href="main.html">Нет, остаться</a>{' '}
-              </button>
+              <Button as={SPopExitYesButton} idButton="exitYes">
+                <a href="modal/signin.html">Да, выйти</a>
+              </Button>
+              <Button as={SPopExitNoButton} idButton="exitNo">
+                <a href="main.html">Нет, остаться</a>
+              </Button>
             </div>
           </form>
         </div>

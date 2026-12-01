@@ -3,9 +3,16 @@ import { media } from '../../../media.styled';
 import SButton from '../../Button/Button.styled';
 
 const SHeaderButton = styled(SButton)`
+  background-color: #565eef;
+  color: #ffffff;
+  border: none;
   width: 178px;
   height: 30px;
   margin-right: 20px;
+
+  &:hover {
+    background-color: #33399b;
+  }
 
   ${media.sm} {
     z-index: 3;
@@ -15,7 +22,6 @@ const SHeaderButton = styled(SButton)`
     top: auto;
     width: calc(100vw - 32px);
     height: 40px;
-    border-radius: 4px;
     margin-right: 0;
   }
 `;
