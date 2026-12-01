@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import Button from '../Button/Button';
 import PopUser from '../popups/PopUser/PopUser';
+import SHeaderButton from './HeaderButton/HeaderButton.styled';
 
 function Header() {
   const [isModalPopUser, setIsModalPopUser] = useState(false);
@@ -19,9 +21,9 @@ function Header() {
             </a>
           </div>
           <nav className="header__nav">
-            <button className="header__btn-main-new _hover01" id="btnMainNew">
+            <Button as={SHeaderButton} idButton="btnMainNew">
               <a href="#popNewCard">Создать новую задачу</a>
-            </button>
+            </Button>
             <a
               className="header__user _hover02"
               onClick={() => setIsModalPopUser((prev) => !prev)}
