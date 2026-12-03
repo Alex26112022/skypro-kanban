@@ -6,6 +6,7 @@ import Main from './components/Main/Main';
 import PopBrowse from './components/popups/PopBrowse/PopBrowse';
 import PopExit from './components/popups/PopExit/PopExit';
 import PopNewCard from './components/popups/PopNewCard/PopNewCard';
+import { GlobalStyle } from './styles/GlobalStyle';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -18,13 +19,16 @@ function App() {
   }, []);
 
   return (
-    <div className="wrapper">
-      <PopExit />
-      <PopNewCard />
-      <PopBrowse />
-      <Header />
-      {loading ? <Loader /> : <Main />}
-    </div>
+    <>
+      <GlobalStyle />
+      <div className="wrapper">
+        <Header />
+        {loading ? <Loader /> : <Main />}
+        <PopExit />
+        <PopNewCard />
+        <PopBrowse />
+      </div>
+    </>
   );
 }
 

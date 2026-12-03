@@ -1,30 +1,37 @@
 import Button from '../../Button/Button';
 import {
+  SPopExit,
+  SPopExitBlock,
+  SPopExitContainer,
+  SPopExitFormGroup,
+  SPopExitTtl,
+} from './PopExit.styled';
+import {
   SPopExitNoButton,
   SPopExitYesButton,
 } from './PopExitButton/PopExitButton.styled';
 
 function PopExit() {
   return (
-    <div className="pop-exit" id="popExit">
-      <div className="pop-exit__container">
-        <div className="pop-exit__block">
-          <div className="pop-exit__ttl">
+    <SPopExit id="popExit">
+      <SPopExitContainer>
+        <SPopExitBlock>
+          <SPopExitTtl>
             <h2>Выйти из аккаунта?</h2>
-          </div>
-          <form className="pop-exit__form" id="formExit" action="#">
-            <div className="pop-exit__form-group">
-              <Button as={SPopExitYesButton} idButton="exitYes">
+          </SPopExitTtl>
+          <form id="formExit" action="#">
+            <SPopExitFormGroup>
+              <Button as={SPopExitYesButton} idButton="exitYes" type="button">
                 <a href="modal/signin.html">Да, выйти</a>
               </Button>
-              <Button as={SPopExitNoButton} idButton="exitNo">
+              <Button as={SPopExitNoButton} idButton="exitNo" type="button">
                 <a href="main.html">Нет, остаться</a>
               </Button>
-            </div>
+            </SPopExitFormGroup>
           </form>
-        </div>
-      </div>
-    </div>
+        </SPopExitBlock>
+      </SPopExitContainer>
+    </SPopExit>
   );
 }
 
