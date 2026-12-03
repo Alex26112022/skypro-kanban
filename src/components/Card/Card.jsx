@@ -1,26 +1,35 @@
-import { topicColorMap } from '../../constants';
+import {
+  SCardBtn,
+  SCardContent,
+  SCardDate,
+  SCardGroup,
+  SCardsCard,
+  SCardsItem,
+  SCardTheme,
+  SCardTitle,
+} from './Card.styled';
 
 function Card({ card }) {
   return (
-    <div className="cards__item">
-      <div className="cards__card card">
-        <div className="card__group">
-          <div className={`card__theme ${topicColorMap[card.topic]}`}>
-            <p className={`${topicColorMap[card.topic]}`}>{card.topic}</p>
-          </div>
+    <SCardsItem>
+      <SCardsCard>
+        <SCardGroup>
+          <SCardTheme $topic={card.topic}>
+            <p>{card.topic}</p>
+          </SCardTheme>
           <a href="#popBrowse" target="_self">
-            <div className="card__btn">
+            <SCardBtn>
               <div></div>
               <div></div>
               <div></div>
-            </div>
+            </SCardBtn>
           </a>
-        </div>
-        <div className="card__content">
+        </SCardGroup>
+        <SCardContent>
           <a href="" target="_blank">
-            <h3 className="card__title">{card.title}</h3>
+            <SCardTitle>{card.title}</SCardTitle>
           </a>
-          <div className="card__date">
+          <SCardDate>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="13"
@@ -50,10 +59,10 @@ function Card({ card }) {
               </defs>
             </svg>
             <p>{card.date}</p>
-          </div>
-        </div>
-      </div>
-    </div>
+          </SCardDate>
+        </SCardContent>
+      </SCardsCard>
+    </SCardsItem>
   );
 }
 
