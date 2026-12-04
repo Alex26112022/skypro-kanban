@@ -1,3 +1,5 @@
+import Button from '../../Button/Button';
+import SPopUserButton from './PopUserButton/PopUserButton.styled';
 function PopUser({ isOpen }) {
   const isView = isOpen ? 'block' : 'none';
   return (
@@ -12,9 +14,9 @@ function PopUser({ isOpen }) {
         <p>Темная тема</p>
         <input type="checkbox" className="checkbox" name="checkbox" />
       </div>
-      <button type="button" className="_hover03">
+      <Button as={SPopUserButton} type="button">
         <a href="#popExit">Выйти</a>
-      </button>
+      </Button>
     </div>
   );
 }

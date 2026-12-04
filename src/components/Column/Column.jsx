@@ -1,20 +1,21 @@
 import { cardList } from '../../data';
 import Card from '../Card/Card';
+import { SCards, SColumn, SColumnTitle } from './Column.styled';
 
-function Column(props) {
+function Column({ status }) {
   return (
-    <div className="main__column column">
-      <div className="column__title">
-        <p>{props.status}</p>
-      </div>
-      <div className="cards">
+    <SColumn>
+      <SColumnTitle>
+        <p>{status}</p>
+      </SColumnTitle>
+      <SCards>
         {cardList
-          .filter((card) => card.status === props.status)
+          .filter((card) => card.status === status)
           .map((card) => (
             <Card key={card.id} card={card} />
           ))}
-      </div>
-    </div>
+      </SCards>
+    </SColumn>
   );
 }
 

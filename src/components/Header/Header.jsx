@@ -1,38 +1,45 @@
 import { useState } from 'react';
+import Button from '../Button/Button';
+import { SContainer } from '../Container/Container.styled';
 import PopUser from '../popups/PopUser/PopUser';
+import {
+  SHeader,
+  SHeaderBlock,
+  SHeaderLogo,
+  SHeaderNav,
+  SHeaderUser,
+} from './Header.styled';
+import SHeaderButton from './HeaderButton/HeaderButton.styled';
 
 function Header() {
   const [isModalPopUser, setIsModalPopUser] = useState(false);
 
   return (
-    <header className="header">
-      <div className="container">
-        <div className="header__block">
-          <div className="header__logo _show _light">
+    <SHeader>
+      <SContainer>
+        <SHeaderBlock>
+          <SHeaderLogo>
             <a href="" target="_self">
               <img src="/images/logo.png" alt="logo" />
             </a>
-          </div>
-          <div className="header__logo _dark">
+          </SHeaderLogo>
+          <SHeaderLogo>
             <a href="" target="_self">
               <img src="/images/logo_dark.png" alt="logo" />
             </a>
-          </div>
-          <nav className="header__nav">
-            <button className="header__btn-main-new _hover01" id="btnMainNew">
+          </SHeaderLogo>
+          <SHeaderNav>
+            <Button as={SHeaderButton} idButton="btnMainNew">
               <a href="#popNewCard">Создать новую задачу</a>
-            </button>
-            <a
-              className="header__user _hover02"
-              onClick={() => setIsModalPopUser((prev) => !prev)}
-            >
+            </Button>
+            <SHeaderUser onClick={() => setIsModalPopUser((prev) => !prev)}>
               Ivan Ivanov
-            </a>
+            </SHeaderUser>
             <PopUser isOpen={isModalPopUser} />
-          </nav>
-        </div>
-      </div>
-    </header>
+          </SHeaderNav>
+        </SHeaderBlock>
+      </SContainer>
+    </SHeader>
   );
 }
 
