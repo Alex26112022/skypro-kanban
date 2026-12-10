@@ -9,6 +9,8 @@ import {
   SCardTitle,
 } from './Card.styled';
 
+import { Link } from 'react-router-dom';
+
 function Card({ card }) {
   return (
     <SCardsItem>
@@ -17,18 +19,16 @@ function Card({ card }) {
           <SCardTheme $topic={card.topic}>
             <p>{card.topic}</p>
           </SCardTheme>
-          <a href="#popBrowse" target="_self">
+          <Link to={`/card/${card.id}`}>
             <SCardBtn>
               <div></div>
               <div></div>
               <div></div>
             </SCardBtn>
-          </a>
+          </Link>
         </SCardGroup>
         <SCardContent>
-          <a href="" target="_blank">
-            <SCardTitle>{card.title}</SCardTitle>
-          </a>
+          <SCardTitle>{card.title}</SCardTitle>
           <SCardDate>
             <svg
               xmlns="http://www.w3.org/2000/svg"

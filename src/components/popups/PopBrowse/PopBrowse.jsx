@@ -1,15 +1,27 @@
+import { Link, useParams } from 'react-router-dom';
+import { topicColorMap } from '../../../constants';
+import { cardList } from '../../../data';
 import Calendar from '../../Calendar/Calendar';
 
 function PopBrowse() {
+  const { id } = useParams();
+  const card = cardList.find((c) => String(c.id) === id);
+
+  if (!card) {
+    return <div className="pop-browse">Задача не найдена</div>;
+  }
+
   return (
     <div className="pop-browse" id="popBrowse">
       <div className="pop-browse__container">
         <div className="pop-browse__block">
           <div className="pop-browse__content">
             <div className="pop-browse__top-block">
-              <h3 className="pop-browse__ttl">Название задачи</h3>
-              <div className="categories__theme theme-top _orange _active-category">
-                <p className="_orange">Web Design</p>
+              <h3 className="pop-browse__ttl">{card.title}</h3>
+              <div
+                className={`categories__theme theme-top ${topicColorMap[card.topic]} _active-category`}
+              >
+                <p className={topicColorMap[card.topic]}>{card.topic}</p>
               </div>
             </div>
             <div className="pop-browse__status status">
@@ -19,16 +31,7 @@ function PopBrowse() {
                   <p>Без статуса</p>
                 </div>
                 <div className="status__theme _gray">
-                  <p className="_gray">Нужно сделать</p>
-                </div>
-                <div className="status__theme _hide">
-                  <p>В работе</p>
-                </div>
-                <div className="status__theme _hide">
-                  <p>Тестирование</p>
-                </div>
-                <div className="status__theme _hide">
-                  <p>Готово</p>
+                  <p className="_gray">{card.status}</p>
                 </div>
               </div>
             </div>
@@ -71,9 +74,11 @@ function PopBrowse() {
                   <a href="#">Удалить задачу</a>
                 </button>
               </div>
-              <button className="btn-browse__close _btn-bg _hover01">
-                <a href="#">Закрыть</a>
-              </button>
+              <Link to="/">
+                <button className="btn-browse__close _btn-bg _hover01">
+                  <a href="#">Закрыть</a>
+                </button>
+              </Link>
             </div>
             <div className="pop-browse__btn-edit _hide">
               <div className="btn-group">
