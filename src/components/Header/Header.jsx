@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Button from '../Button/Button';
 import { SContainer } from '../Container/Container.styled';
 import PopUser from '../popups/PopUser/PopUser';
@@ -30,7 +31,7 @@ function Header() {
           </SHeaderLogo>
           <SHeaderNav>
             <Button as={SHeaderButton} idButton="btnMainNew">
-              <a href="#popNewCard">Создать новую задачу</a>
+              <Link to="/popNewCard">Создать новую задачу</Link>
             </Button>
             <SHeaderUser onClick={() => setIsModalPopUser((prev) => !prev)}>
               Ivan Ivanov

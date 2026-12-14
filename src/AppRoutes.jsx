@@ -1,22 +1,14 @@
-import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import MainPage from './pages/MainPage';
 import PopBrowsePage from './pages/PopBrowsePage';
+import PopNewCardPage from './pages/PopNewCardPage';
 
 function AppRoutes() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <Routes>
       <Route path="/" element={<MainPage />}>
         <Route path="card/:id" element={<PopBrowsePage />} />
+        <Route path="popNewCard" element={<PopNewCardPage />} />
       </Route>
       <Route path="*" element={<h1>Страница не найдена</h1>} />
     </Routes>
