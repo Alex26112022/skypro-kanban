@@ -1,7 +1,9 @@
+import { useNavigate } from 'react-router-dom';
 import Button from '../../Button/Button';
 import SPopUserButton from './PopUserButton/PopUserButton.styled';
 function PopUser({ isOpen }) {
   const isView = isOpen ? 'block' : 'none';
+  const navigate = useNavigate();
   return (
     <div
       className="header__pop-user-set pop-user-set"
@@ -14,8 +16,12 @@ function PopUser({ isOpen }) {
         <p>Темная тема</p>
         <input type="checkbox" className="checkbox" name="checkbox" />
       </div>
-      <Button as={SPopUserButton} type="button">
-        <a href="#popExit">Выйти</a>
+      <Button
+        as={SPopUserButton}
+        type="button"
+        onClick={() => navigate('/popExit')}
+      >
+        Выйти
       </Button>
     </div>
   );

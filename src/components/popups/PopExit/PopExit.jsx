@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import Button from '../../Button/Button';
 import {
   SPopExit,
@@ -10,8 +11,9 @@ import {
   SPopExitNoButton,
   SPopExitYesButton,
 } from './PopExitButton/PopExitButton.styled';
-
 function PopExit() {
+  const navigate = useNavigate();
+
   return (
     <SPopExit id="popExit">
       <SPopExitContainer>
@@ -24,8 +26,13 @@ function PopExit() {
               <Button as={SPopExitYesButton} idButton="exitYes" type="button">
                 <a href="modal/signin.html">Да, выйти</a>
               </Button>
-              <Button as={SPopExitNoButton} idButton="exitNo" type="button">
-                <a href="main.html">Нет, остаться</a>
+              <Button
+                as={SPopExitNoButton}
+                idButton="exitNo"
+                type="button"
+                onClick={() => navigate('/')}
+              >
+                Нет, остаться
               </Button>
             </SPopExitFormGroup>
           </form>

@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { topicColorMap } from '../../../constants';
 import { cardList } from '../../../data';
 import Calendar from '../../Calendar/Calendar';
@@ -6,6 +6,7 @@ import Calendar from '../../Calendar/Calendar';
 function PopBrowse() {
   const { id } = useParams();
   const card = cardList.find((c) => String(c.id) === id);
+  const navigate = useNavigate();
 
   if (!card) {
     return <div className="pop-browse">Задача не найдена</div>;
@@ -74,11 +75,12 @@ function PopBrowse() {
                   <a href="#">Удалить задачу</a>
                 </button>
               </div>
-              <Link to="/">
-                <button className="btn-browse__close _btn-bg _hover01">
-                  <a href="#">Закрыть</a>
-                </button>
-              </Link>
+              <button
+                className="btn-browse__close _btn-bg _hover01"
+                onClick={() => navigate('/')}
+              >
+                Закрыть
+              </button>
             </div>
             <div className="pop-browse__btn-edit _hide">
               <div className="btn-group">
