@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import AuthFormPage from './pages/AuthFormPage';
 import LogOutPage from './pages/LogOutPage';
 import MainPage from './pages/MainPage';
+import NotFoundPage from './pages/NotFoundPage';
 import PopBrowsePage from './pages/PopBrowsePage';
 import PopNewCardPage from './pages/PopNewCardPage';
 import PrivateRoute from './pages/PrivateRoute';
@@ -18,13 +19,13 @@ function AppRoutes() {
           <Route path="new-card" element={<PopNewCardPage />} />
         </Route>
       </Route>
-      <Route path="sign-in" element={<AuthFormPage setIsAuth={setIsAuth} />} />
+      <Route path="login" element={<AuthFormPage setIsAuth={setIsAuth} />} />
       <Route
-        path="sign-up"
+        path="register"
         element={<AuthFormPage setIsAuth={setIsAuth} isSignUp />}
       />
-      <Route path="sign-out" element={<LogOutPage />} />
-      <Route path="*" element={<h1>Страница не найдена</h1>} />
+      <Route path="exit" element={<LogOutPage />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

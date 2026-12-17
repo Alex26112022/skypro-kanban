@@ -19,10 +19,10 @@ const PopAuthForm = ({ isSignUp = false, setIsAuth }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (isSignUp) {
-      navigate('/sign-in'); // регистрация → на вход
+      navigate('/login');
     } else {
-      setIsAuth(true); // вход → авторизуем
-      navigate('/'); // и на главную
+      setIsAuth(true);
+      navigate('/');
     }
   };
 
@@ -71,14 +71,14 @@ const PopAuthForm = ({ isSignUp = false, setIsAuth }) => {
               <SAuthFormGroup>
                 <p>
                   Нужно зарегистрироваться?{' '}
-                  <Link to="/sign-up">Регистрируйтесь здесь</Link>
+                  <Link to="/register">Регистрируйтесь здесь</Link>
                 </p>
               </SAuthFormGroup>
             )}
             {isSignUp && (
               <SAuthFormGroup>
                 <p>
-                  Уже есть аккаунт? <Link to="/sign-in">Войдите здесь</Link>
+                  Уже есть аккаунт? <Link to="/login">Войдите здесь</Link>
                 </p>
               </SAuthFormGroup>
             )}

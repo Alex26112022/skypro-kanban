@@ -19,7 +19,7 @@ function PopUser({ isOpen }) {
       <Button
         as={SPopUserButton}
         type="button"
-        onClick={() => navigate('/sign-out')}
+        onClick={() => navigate('/exit')}
       >
         Выйти
       </Button>

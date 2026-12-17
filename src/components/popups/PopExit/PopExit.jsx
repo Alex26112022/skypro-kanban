@@ -27,7 +27,7 @@ function PopExit() {
                 as={SPopExitYesButton}
                 idButton="exitYes"
                 type="button"
-                onClick={() => navigate('/sign-in')}
+                onClick={() => navigate('/login')}
               >
                 Да, выйти
               </Button>
