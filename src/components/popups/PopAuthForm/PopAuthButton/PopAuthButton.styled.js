@@ -3,26 +3,29 @@ import { media } from '../../../../media.styled';
 import SButton from '../../../Button/Button.styled';
 
 const SPopAuthButton = styled(SButton)`
-  background-color: #565eef;
-  color: #ffffff;
-  border: none;
-  width: 178px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 248px;
   height: 30px;
-  margin-right: 20px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #565eef;
+  color: #fff;
+  border: none;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: -0.01em;
+  text-align: center;
 
   &:hover {
-    background-color: #33399b;
+    background: #33399b;
   }
 
   ${media.sm} {
-    z-index: 3;
-    position: fixed;
-    left: 16px;
-    bottom: 30px;
-    top: auto;
-    width: calc(100vw - 32px);
+    width: 343px;
     height: 40px;
-    margin-right: 0;
   }
 `;
 
