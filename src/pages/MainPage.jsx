@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
 import Header from '../components/Header/Header';
 import Loader from '../components/Loader/Loader';
 import Main from '../components/Main/Main';
@@ -18,7 +17,6 @@ function MainPage() {
     <>
       <Header />
       {loading ? <Loader /> : <Main />}
-      <Outlet />
     </>
   );
 }

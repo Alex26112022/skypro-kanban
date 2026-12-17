@@ -34,7 +34,7 @@ function Header() {
             <Button
               as={SHeaderButton}
               idButton="btnMainNew"
-              onClick={() => navigate('/popNewCard')}
+              onClick={() => navigate('/new-card')}
             >
               Создать новую задачу
             </Button>

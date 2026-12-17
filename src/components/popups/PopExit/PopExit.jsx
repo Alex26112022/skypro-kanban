@@ -23,8 +23,13 @@ function PopExit() {
           </SPopExitTtl>
           <form id="formExit" action="#">
             <SPopExitFormGroup>
-              <Button as={SPopExitYesButton} idButton="exitYes" type="button">
-                <a href="modal/signin.html">Да, выйти</a>
+              <Button
+                as={SPopExitYesButton}
+                idButton="exitYes"
+                type="button"
+                onClick={() => navigate('/sign-in')}
+              >
+                Да, выйти
               </Button>
               <Button
                 as={SPopExitNoButton}
