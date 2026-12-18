@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from '../Button/Button';
 import { SContainer } from '../Container/Container.styled';
 import PopUser from '../popups/PopUser/PopUser';
@@ -13,6 +14,7 @@ import SHeaderButton from './HeaderButton/HeaderButton.styled';
 
 function Header() {
   const [isModalPopUser, setIsModalPopUser] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <SHeader>
@@ -29,8 +31,12 @@ function Header() {
             </a>
           </SHeaderLogo>
           <SHeaderNav>
-            <Button as={SHeaderButton} idButton="btnMainNew">
-              <a href="#popNewCard">Создать новую задачу</a>
+            <Button
+              as={SHeaderButton}
+              idButton="btnMainNew"
+              onClick={() => navigate('/new-card')}
+            >
+              Создать новую задачу
             </Button>
             <SHeaderUser onClick={() => setIsModalPopUser((prev) => !prev)}>
               Ivan Ivanov
